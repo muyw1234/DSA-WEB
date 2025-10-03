@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(document).ready(function ()
+        {
+            $("#boton1").click(function (){
+                let usuario= $("#userGitHub").val().trim();
+                $.get( `https://api.github.com/users/${usuario}/repos`, function (data) {
+                    data.forEach(repo => {
+                        $("#resultado").append($("<li>").text(repo.name));
+                    });
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+<h1>Dime tu usuario de GitHub:</h1>
+<p>Usuario GitHub: <input type="text" id="userGitHub" ></p>
+<button id="boton1"> Clica para buscar </button>
+<div id="resultado">
+    <ul></ul>
+</div>
+</body>
+</html>
